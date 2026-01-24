@@ -4,6 +4,11 @@ import "./globals.css";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { NavigationMenuDemo } from "@/components/Example-Navigation-Menu";
+import { Settings } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ModeToggle } from "@/components/ModeToggle";
+import { DropdownMenuIcons } from "@/components/dropdown";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,22 +31,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SidebarProvider>
-          <AppSidebar />
-          <main className="min-h-screen flex flex-col">
-            <header className="flex items-center">
-              <SidebarTrigger />
-              <div>
-                <NavigationMenuDemo />
-              </div>
-            </header>
-            <div className="p-4">{children}</div>
-          </main>
-        </SidebarProvider>
+        <ThemeProvider attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange>
+          <SidebarProvider>
+            <AppSidebar />
+            <main className="min-h-screen w-full flex flex-col">
+              <header className="flex justify-between items-center w-full">
+                <div className="flex gap-2">
+                  <SidebarTrigger />
+                  <NavigationMenuDemo />
+                </div>
+                <div className="flex gap-2 py-2 px-2 lg:px-3 md:px-3">
+                  <Input className="text-base hidden mt-1 lg:block" />
+                  <span>
+                    <DropdownMenuIcons />
+                  </span>
+                  <ModeToggle />
+                </div>
+              </header>
+              <div className="p-3">{children}</div>
+            </main>
+          </SidebarProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -148,14 +148,8 @@ export function NavigationMenuDemo() {
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem> */}
-
-          <NavigationMenuItem>
-            <div className="flex gap-5">
-              <input className="border" type="text" />
-              <Settings className="border-2 rounded-4xl" />
-            </div>
-          </NavigationMenuItem>
         </NavigationMenuList>
+          
       </NavigationMenu>
 
     </>
